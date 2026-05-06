@@ -1,0 +1,29 @@
+### model
+model_name_or_path: models/Qwen3-VL-32B-Instruct
+adapter_name_or_path: saves/qwen3-vl-32b-highlighted_images/forced-negative/run/lora/sft
+image_max_pixels: 262144
+video_max_pixels: 16384
+trust_remote_code: true
+
+### method
+stage: sft
+do_predict: true
+finetuning_type: lora
+
+### dataset
+eval_dataset: highlighted_images_v5_fixed_run_test_model
+template: qwen3_vl_nothink
+cutoff_len: 2048
+preprocessing_num_workers: 4
+dataloader_num_workers: 4
+
+### output
+output_dir: saves/qwen3-vl-32b-highlighted_images/forced-negative/run/lora/test_predict
+overwrite_output_dir: true
+report_to: none
+
+### eval
+per_device_eval_batch_size: 16
+predict_with_generate: true
+bf16: true
+ddp_timeout: 180000000
